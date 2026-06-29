@@ -26,7 +26,7 @@ import {
   HeartHandshake,
   Quote,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+
 import { Reveal } from "@/components/site/Reveal";
 import emblem from "@/assets/gouranga-emblem.png.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
