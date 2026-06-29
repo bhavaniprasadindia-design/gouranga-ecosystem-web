@@ -480,15 +480,15 @@ const VENTURES: Venture[] = [
     description:
       "Structured Financial Guidance, Business Banking Solutions & Financial Advisory — helping businesses, professionals, and individuals access funding through structured guidance, banking coordination, documentation support, and lender relationships.",
     href: "https://www.credunique.com",
-    cta: "Visit CredUnique",
+    cta: "Visit credunique.com",
   },
   {
-    name: "BhavaniPrasad.in",
+    name: "BhavaniPrasad",
     tagline: "Founder-led Business Advisory",
     description:
       "Founder-led Business Advisory platform for entrepreneurs, startups, professionals, and MSMEs — covering business planning, compliance guidance, branding, digital presence, and strategic growth.",
     href: "https://www.bhavaniprasad.in",
-    cta: "Visit BhavaniPrasad.in",
+    cta: "Visit bhavaniprasad.in",
   },
   {
     name: "Future Ventures",
