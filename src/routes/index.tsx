@@ -30,7 +30,7 @@ import {
 import { Reveal } from "@/components/site/Reveal";
 import emblem from "@/assets/gouranga-emblem.png.asset.json";
 import heroBg from "@/assets/hero-bg.jpg.asset.json";
-import founderImg from "@/assets/founder-placeholder.jpg.asset.json";
+import founderImg from "@/assets/founder-photo.jpg.asset.json";
 
 const PHONE_TEL = "+919949462001";
 const PHONE_DISPLAY = "+91 99494 62001";
