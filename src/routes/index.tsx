@@ -249,6 +249,8 @@ function Hero() {
         aria-hidden="true"
         width={1920}
         height={1280}
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
       <div
