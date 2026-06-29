@@ -93,25 +93,23 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title:
-          "Gouranga Technologies LLP — Building Businesses. Enabling Growth.",
+        title: "Gouranga Technologies — Building Trusted Business Ventures",
       },
       {
         name: "description",
         content:
-          "Gouranga Technologies LLP is a Hyderabad-based parent company building a trusted ecosystem of ventures across financial guidance, business advisory, technology, and business enablement.",
+          "Gouranga Technologies LLP is a Hyderabad-based parent company building a trusted ecosystem across finance, advisory, and technology.",
       },
       {
         property: "og:title",
-        content:
-          "Gouranga Technologies LLP — Building Businesses. Enabling Growth.",
+        content: "Gouranga Technologies — Building Trusted Business Ventures",
       },
       {
         property: "og:description",
         content:
-          "Parent company behind CredUnique, BhavaniPrasad.in and a growing ecosystem of trusted business ventures in Hyderabad, India.",
+          "Hyderabad-based parent company behind CredUnique, BhavaniPrasad and a growing ecosystem of trusted business ventures.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://gourangatechnologies.com/" },
       { property: "og:image", content: emblem.url },
       { name: "twitter:title", content: "Gouranga Technologies LLP" },
       {
@@ -121,7 +119,8 @@ export const Route = createFileRoute("/")({
       },
       { name: "twitter:image", content: emblem.url },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://gourangatechnologies.com/" }],
+
     scripts: [
       {
         type: "application/ld+json",
