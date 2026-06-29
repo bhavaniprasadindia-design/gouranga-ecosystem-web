@@ -1,4 +1,7 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
 import {
   Outlet,
   Link,
@@ -10,7 +13,39 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import emblem from "../assets/gouranga-emblem.png.asset.json";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+
+const ORG_JSONLD = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Gouranga Technologies LLP",
+  alternateName: "Gouranga Technologies",
+  url: "/",
+  logo: emblem.url,
+  description:
+    "Gouranga Technologies LLP is the parent company behind a growing ecosystem of ventures focused on financial guidance, business advisory, technology, and business enablement.",
+  sameAs: [
+    "https://www.credunique.com",
+    "https://www.bhavaniprasad.in",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Wellwork, Plot No. 8-3-323/3, Ground Floor, Vasavi MPM Grand, Ameerpet",
+    addressLocality: "Hyderabad",
+    addressRegion: "Telangana",
+    postalCode: "500073",
+    addressCountry: "IN",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+91-99494-62001",
+    contactType: "customer service",
+    email: "connect@gourangatechnologies.com",
+    areaServed: "IN",
+    availableLanguage: ["en", "hi", "te"],
+  },
+};
 
 function NotFoundComponent() {
   return (
@@ -77,19 +112,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "theme-color", content: "#0B1B3B" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { property: "og:site_name", content: "Gouranga Technologies LLP" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/png", href: emblem.url },
+      { rel: "apple-touch-icon", href: emblem.url },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(ORG_JSONLD),
       },
     ],
   }),
@@ -118,7 +160,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
   );
