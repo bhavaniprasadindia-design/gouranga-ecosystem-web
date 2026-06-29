@@ -715,7 +715,7 @@ function Leadership() {
                 width={800}
                 height={1000}
                 loading="lazy"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
               <span className="absolute left-5 bottom-5 inline-flex items-center gap-2 rounded-full bg-[color:var(--navy-deep)]/85 px-4 py-1.5 text-[10px] uppercase tracking-[0.28em] text-[color:var(--gold)] backdrop-blur">
                 <span className="gold-rule" /> Founder
