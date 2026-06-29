@@ -1041,6 +1041,3 @@ function HomePage() {
     </div>
   );
 }
-
-// Keep an explicit reference so tree-shaking never drops the Button primitive if used later.
-void Button;
