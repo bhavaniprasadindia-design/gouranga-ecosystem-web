@@ -119,7 +119,10 @@ export const Route = createFileRoute("/")({
       },
       { name: "twitter:image", content: emblem.url },
     ],
-    links: [{ rel: "canonical", href: "https://gourangatechnologies.com/" }],
+    links: [
+      { rel: "canonical", href: "https://gourangatechnologies.com/" },
+      { rel: "preload", as: "image", href: heroBg.url, fetchpriority: "high" },
+    ],
 
     scripts: [
       {
@@ -249,6 +252,8 @@ function Hero() {
         aria-hidden="true"
         width={1920}
         height={1280}
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 -z-10 h-full w-full object-cover"
       />
       <div
