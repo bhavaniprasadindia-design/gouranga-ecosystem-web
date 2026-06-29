@@ -119,7 +119,10 @@ export const Route = createFileRoute("/")({
       },
       { name: "twitter:image", content: emblem.url },
     ],
-    links: [{ rel: "canonical", href: "https://gourangatechnologies.com/" }],
+    links: [
+      { rel: "canonical", href: "https://gourangatechnologies.com/" },
+      { rel: "preload", as: "image", href: heroBg.url, fetchpriority: "high" },
+    ],
 
     scripts: [
       {
