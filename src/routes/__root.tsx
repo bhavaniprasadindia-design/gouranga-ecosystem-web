@@ -113,6 +113,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#0B1B3B" },
+      { name: "google-site-verification", content: "FYuljGq0I4_kZJEjDPHE0OxP4I7kuJ9eXwv2aGv2XDI" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Gouranga Technologies LLP" },
       { name: "twitter:card", content: "summary_large_image" },
