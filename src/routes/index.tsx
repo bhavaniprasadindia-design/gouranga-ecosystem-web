@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Menu,
@@ -64,7 +64,7 @@ const LOCAL_JSONLD = {
   "@type": "LocalBusiness",
   name: "Gouranga Technologies LLP",
   image: emblem.url,
-  url: "/",
+  url: "https://gourangatechnologies.com",
   telephone: "+91-99494-62001",
   email: EMAIL,
   priceRange: "$$",
@@ -78,7 +78,18 @@ const LOCAL_JSONLD = {
     addressCountry: "IN",
   },
   geo: { "@type": "GeoCoordinates", latitude: 17.4375, longitude: 78.4483 },
-  sameAs: ["https://www.credunique.com", "https://www.bhavaniprasad.in"],
+  founder: {
+    "@type": "Person",
+    name: "Bhavani Prasad",
+    url: "https://bhavaniprasad.in",
+    sameAs: ["https://bhavaniprasad.in"],
+  },
+  subOrganization: {
+    "@type": "Organization",
+    name: "CredUnique",
+    url: "https://credunique.com",
+  },
+  sameAs: ["https://credunique.com", "https://bhavaniprasad.in"],
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -88,6 +99,7 @@ const LOCAL_JSONLD = {
     },
   ],
 };
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -392,11 +404,30 @@ function About() {
           </Reveal>
           <Reveal delay={120}>
             <p className="text-base sm:text-lg text-foreground/80 leading-relaxed">
-              We believe sustainable businesses are created by combining structured thinking
-              with long-term partnerships. Every venture we operate is shaped by clarity of
-              purpose, customer success, and a quiet commitment to doing things the right way.
+              Founded by{" "}
+              <a
+                href="https://bhavaniprasad.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[color:var(--navy-deep)] underline decoration-[color:var(--gold)] underline-offset-4 hover:text-[color:var(--gold)] transition-colors"
+              >
+                Bhavani Prasad
+              </a>
+              , Gouranga Technologies LLP builds and operates specialised business verticals,
+              including{" "}
+              <a
+                href="https://credunique.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[color:var(--navy-deep)] underline decoration-[color:var(--gold)] underline-offset-4 hover:text-[color:var(--gold)] transition-colors"
+              >
+                CredUnique
+              </a>
+              , a strategic financial consultancy. Every venture is shaped by clarity of purpose,
+              customer success, and a quiet commitment to doing things the right way.
             </p>
           </Reveal>
+
         </div>
 
         <Reveal delay={220}>
@@ -847,9 +878,20 @@ function Contact() {
           </Reveal>
           <Reveal delay={160}>
             <p className="mt-5 mx-auto max-w-2xl text-white/75 text-base sm:text-lg leading-relaxed">
-              Reach our team directly. We respond to every enquiry personally.
+              Reach our team directly. We respond to every enquiry personally. For financial
+              advisory services, see our vertical{" "}
+              <a
+                href="https://credunique.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[color:var(--gold)] underline underline-offset-4 hover:text-[color:var(--gold-soft)] transition-colors"
+              >
+                CredUnique
+              </a>
+              .
             </p>
           </Reveal>
+
         </div>
 
         <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -947,6 +989,20 @@ function Footer() {
             The parent company behind a growing ecosystem of trusted ventures across finance,
             advisory, technology, and business enablement.
           </p>
+          <p className="mt-4 text-sm leading-relaxed text-white/65">
+            Gouranga Technologies LLP is led by founder Bhavani Prasad and operates ventures
+            including{" "}
+            <a
+              href="https://credunique.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[color:var(--gold)] underline underline-offset-4 hover:text-[color:var(--gold-soft)] transition-colors"
+            >
+              CredUnique
+            </a>
+            .
+          </p>
+
         </div>
 
         <div>
@@ -1015,11 +1071,20 @@ function Footer() {
       <div className="border-t border-white/10">
         <div className="container-pro py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
           <p>© 2026 Gouranga Technologies LLP. All rights reserved.</p>
-          <p className="text-[color:var(--gold)]/80 tracking-wide">
-            Building Businesses. Enabling Growth.
-          </p>
+          <div className="flex items-center gap-5">
+            <Link to="/privacy" className="hover:text-[color:var(--gold)] transition-colors">
+              Privacy
+            </Link>
+            <Link to="/terms" className="hover:text-[color:var(--gold)] transition-colors">
+              Terms
+            </Link>
+            <span className="text-[color:var(--gold)]/80 tracking-wide">
+              Building Businesses. Enabling Growth.
+            </span>
+          </div>
         </div>
       </div>
+
     </footer>
   );
 }

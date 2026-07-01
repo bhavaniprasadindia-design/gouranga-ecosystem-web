@@ -21,13 +21,24 @@ const ORG_JSONLD = {
   "@type": "Organization",
   name: "Gouranga Technologies LLP",
   alternateName: "Gouranga Technologies",
-  url: "/",
+  url: "https://gourangatechnologies.com",
   logo: emblem.url,
   description:
     "Gouranga Technologies LLP is the parent company behind a growing ecosystem of ventures focused on financial guidance, business advisory, technology, and business enablement.",
+  founder: {
+    "@type": "Person",
+    name: "Bhavani Prasad",
+    url: "https://bhavaniprasad.in",
+    sameAs: ["https://bhavaniprasad.in"],
+  },
+  subOrganization: {
+    "@type": "Organization",
+    name: "CredUnique",
+    url: "https://credunique.com",
+  },
   sameAs: [
-    "https://www.credunique.com",
-    "https://www.bhavaniprasad.in",
+    "https://credunique.com",
+    "https://bhavaniprasad.in",
   ],
   address: {
     "@type": "PostalAddress",
@@ -46,6 +57,7 @@ const ORG_JSONLD = {
     availableLanguage: ["en", "hi", "te"],
   },
 };
+
 
 function NotFoundComponent() {
   return (
