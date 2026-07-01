@@ -392,11 +392,30 @@ function About() {
           </Reveal>
           <Reveal delay={120}>
             <p className="text-base sm:text-lg text-foreground/80 leading-relaxed">
-              We believe sustainable businesses are created by combining structured thinking
-              with long-term partnerships. Every venture we operate is shaped by clarity of
-              purpose, customer success, and a quiet commitment to doing things the right way.
+              Founded by{" "}
+              <a
+                href="https://bhavaniprasad.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[color:var(--navy-deep)] underline decoration-[color:var(--gold)] underline-offset-4 hover:text-[color:var(--gold)] transition-colors"
+              >
+                Bhavani Prasad
+              </a>
+              , Gouranga Technologies LLP builds and operates specialised business verticals,
+              including{" "}
+              <a
+                href="https://credunique.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[color:var(--navy-deep)] underline decoration-[color:var(--gold)] underline-offset-4 hover:text-[color:var(--gold)] transition-colors"
+              >
+                CredUnique
+              </a>
+              , a strategic financial consultancy. Every venture is shaped by clarity of purpose,
+              customer success, and a quiet commitment to doing things the right way.
             </p>
           </Reveal>
+
         </div>
 
         <Reveal delay={220}>
