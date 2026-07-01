@@ -977,6 +977,20 @@ function Footer() {
             The parent company behind a growing ecosystem of trusted ventures across finance,
             advisory, technology, and business enablement.
           </p>
+          <p className="mt-4 text-sm leading-relaxed text-white/65">
+            Gouranga Technologies LLP is led by founder Bhavani Prasad and operates ventures
+            including{" "}
+            <a
+              href="https://credunique.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[color:var(--gold)] underline underline-offset-4 hover:text-[color:var(--gold-soft)] transition-colors"
+            >
+              CredUnique
+            </a>
+            .
+          </p>
+
         </div>
 
         <div>
