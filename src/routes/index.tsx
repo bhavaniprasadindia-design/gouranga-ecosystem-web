@@ -1059,11 +1059,20 @@ function Footer() {
       <div className="border-t border-white/10">
         <div className="container-pro py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
           <p>© 2026 Gouranga Technologies LLP. All rights reserved.</p>
-          <p className="text-[color:var(--gold)]/80 tracking-wide">
-            Building Businesses. Enabling Growth.
-          </p>
+          <div className="flex items-center gap-5">
+            <Link to="/privacy" className="hover:text-[color:var(--gold)] transition-colors">
+              Privacy
+            </Link>
+            <Link to="/terms" className="hover:text-[color:var(--gold)] transition-colors">
+              Terms
+            </Link>
+            <span className="text-[color:var(--gold)]/80 tracking-wide">
+              Building Businesses. Enabling Growth.
+            </span>
+          </div>
         </div>
       </div>
+
     </footer>
   );
 }
