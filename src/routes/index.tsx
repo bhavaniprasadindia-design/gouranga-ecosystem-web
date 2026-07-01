@@ -64,7 +64,7 @@ const LOCAL_JSONLD = {
   "@type": "LocalBusiness",
   name: "Gouranga Technologies LLP",
   image: emblem.url,
-  url: "/",
+  url: "https://gourangatechnologies.com",
   telephone: "+91-99494-62001",
   email: EMAIL,
   priceRange: "$$",
@@ -78,7 +78,18 @@ const LOCAL_JSONLD = {
     addressCountry: "IN",
   },
   geo: { "@type": "GeoCoordinates", latitude: 17.4375, longitude: 78.4483 },
-  sameAs: ["https://www.credunique.com", "https://www.bhavaniprasad.in"],
+  founder: {
+    "@type": "Person",
+    name: "Bhavani Prasad",
+    url: "https://bhavaniprasad.in",
+    sameAs: ["https://bhavaniprasad.in"],
+  },
+  subOrganization: {
+    "@type": "Organization",
+    name: "CredUnique",
+    url: "https://credunique.com",
+  },
+  sameAs: ["https://credunique.com", "https://bhavaniprasad.in"],
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -88,6 +99,7 @@ const LOCAL_JSONLD = {
     },
   ],
 };
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
