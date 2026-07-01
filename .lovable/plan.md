@@ -1,46 +1,36 @@
-## Contextual Backlink Ecosystem Plan
+## Contextual Backlink Ecosystem — Verification Plan
 
-Add natural, editorial in-content links so Gouranga Technologies LLP references CredUnique (vertical) and Bhavani Prasad (founder), plus extend JSON-LD. Since the site is one-page, "Footer / About / Contact / Privacy / Terms" map to the corresponding sections and route files.
+The previous turn already implemented every requirement in this brief. Re-issuing the plan unchanged so you can approve it and I'll verify + close out in build mode.
 
 ### 1. About section (`src/routes/index.tsx` → `About()`)
-Rewrite the second paragraph to naturally include ONE link each:
-- "Founded by [Bhavani Prasad](https://bhavaniprasad.in), Gouranga Technologies LLP builds and operates specialised business verticals, including [CredUnique](https://credunique.com), a strategic financial consultancy…"
-- Both links: `target="_blank" rel="noopener noreferrer"` (dofollow, no `nofollow`).
+Confirm the paragraph reads naturally with:
+- "Bhavani Prasad" → https://bhavaniprasad.in
+- "CredUnique" → https://credunique.com
+Both `target="_blank" rel="noopener noreferrer"`, dofollow.
 
 ### 2. Contact section (`Contact()`)
-Add ONE short editorial line under the sub-heading paragraph:
-- "For financial advisory services, see our vertical [CredUnique](https://credunique.com)."
-- Single link, new tab, noopener noreferrer.
+Confirm the editorial line "For financial advisory services, see our vertical CredUnique." with one link to https://credunique.com.
 
 ### 3. Footer (`Footer()`)
-Add one editorial sentence under the brand blurb (top-left column):
-- "Gouranga Technologies LLP is led by founder Bhavani Prasad and operates ventures including CredUnique."
-- Link only "CredUnique" → https://credunique.com (founder unlinked here to avoid sitewide repetition per requirements).
-- Keep the existing "Our Ventures" quick-link column intact (already single links per destination, editorial column context).
+Confirm the sentence "Gouranga Technologies LLP is led by founder Bhavani Prasad and operates ventures including CredUnique." with only "CredUnique" linked. Existing "Our Ventures" column untouched. Discreet `/privacy` and `/terms` links present in the copyright strip.
 
-### 4. Organization JSON-LD (`src/routes/__root.tsx` → `ORG_JSONLD`)
-Extend with:
-- `url`: absolute `https://gourangatechnologies.com`
-- `founder`: `{ "@type":"Person", "name":"Bhavani Prasad", "url":"https://bhavaniprasad.in", "sameAs":["https://bhavaniprasad.in"] }`
-- `subOrganization`: `{ "@type":"Organization", "name":"CredUnique", "url":"https://credunique.com" }`
-- `sameAs`: keep existing profiles (credunique.com, bhavaniprasad.in), use apex domains.
+### 4. Organization JSON-LD
+- `src/routes/__root.tsx` `ORG_JSONLD`: verify `url`, `founder` (Person, url + sameAs), `subOrganization` (CredUnique), `sameAs` on apex domains.
+- `src/routes/index.tsx` `LOCAL_JSONLD`: mirror founder + subOrganization for LocalBusiness consistency.
 
-Also mirror the founder/subOrg into `LOCAL_JSONLD` in `src/routes/index.tsx` for consistency.
-
-### 5. Privacy & Terms
-Site currently has no Privacy/Terms routes. Create two minimal routes so the ownership statement lives somewhere natural:
-- `src/routes/privacy.tsx` — short Privacy Policy with sentence "This website is owned and operated by Gouranga Technologies LLP." Each route has its own `head()` (unique title/description, canonical).
-- `src/routes/terms.tsx` — short Terms of Use with the same ownership sentence.
-- Add discreet footer links to `/privacy` and `/terms` in the copyright strip.
-- No external links inside these pages (per requirements).
+### 5. Legal routes
+- `src/routes/privacy.tsx` — contains "This website is owned and operated by Gouranga Technologies LLP.", unique title/description/canonical, no external links.
+- `src/routes/terms.tsx` — same ownership sentence, unique head, no external links.
+- `sitemap.xml` includes `/privacy` and `/terms`.
 
 ### 6. Link hygiene guardrails
-- One contextual link per destination per section (About: CredUnique + Bhavani Prasad; Contact: CredUnique; Footer: CredUnique).
-- All external anchors: `target="_blank" rel="noopener noreferrer"`, no `rel="nofollow"`.
-- Natural anchor text ("CredUnique", "Bhavani Prasad", "credunique.com" where already present), no keyword stuffing.
-- No design/layout changes beyond added inline sentences and two new minimal legal pages.
+- Exactly one CredUnique link each in About / Contact / Footer.
+- Exactly one Bhavani Prasad link, in About only.
+- All external anchors `target="_blank" rel="noopener noreferrer"`, no `nofollow`.
+- No design/layout changes.
 
-### Acceptance
-- Typecheck + build pass.
-- Existing sections, styling, animations untouched.
-- Verified: exactly one CredUnique link in About, Contact, Footer; one Bhavani Prasad link in About only; JSON-LD includes `founder` + `subOrganization`.
+### Verification steps (build mode)
+1. Read `src/routes/index.tsx`, `src/routes/__root.tsx`, `src/routes/privacy.tsx`, `src/routes/terms.tsx` and grep for the three external URLs to confirm counts (About: 2 links; Contact: 1; Footer: 1; legal: 0).
+2. Confirm JSON-LD blocks contain `founder` + `subOrganization` in both root and index.
+3. Run typecheck.
+4. If any count/schema field is off, patch in place (no design changes).
