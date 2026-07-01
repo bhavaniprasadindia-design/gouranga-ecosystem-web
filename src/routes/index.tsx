@@ -866,9 +866,20 @@ function Contact() {
           </Reveal>
           <Reveal delay={160}>
             <p className="mt-5 mx-auto max-w-2xl text-white/75 text-base sm:text-lg leading-relaxed">
-              Reach our team directly. We respond to every enquiry personally.
+              Reach our team directly. We respond to every enquiry personally. For financial
+              advisory services, see our vertical{" "}
+              <a
+                href="https://credunique.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[color:var(--gold)] underline underline-offset-4 hover:text-[color:var(--gold-soft)] transition-colors"
+              >
+                CredUnique
+              </a>
+              .
             </p>
           </Reveal>
+
         </div>
 
         <div className="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
