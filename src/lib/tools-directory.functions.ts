@@ -62,8 +62,13 @@ export const lookupClientTool = createServerFn({ method: "GET" })
       const response = await fetch(SHEET_CSV_URL, { redirect: "follow" });
       if (!response.ok) return { status: "error" };
 
-      const rows = parseCsv(await response.text());
+      const body = await response.text();
+      // A private/unshared sheet returns a Google sign-in HTML page instead of CSV.
+      if (body.trimStart().startsWith("<")) return { status: "error" };
+
+      const rows = parseCsv(body);
       if (rows.length < 2) return { status: "error" };
+
 
       const target = data.client.toLowerCase();
       for (const row of rows.slice(1)) {
