@@ -69,12 +69,18 @@ export const lookupClientTool = createServerFn({ method: "GET" })
       const rows = parseCsv(body);
       if (rows.length < 2) return { status: "error" };
 
+      const headers = rows[0].map((h) => h.trim().toLowerCase());
+      const shortNameIdx = headers.indexOf("client short name");
+      const scriptUrlIdx = headers.indexOf("apps script link");
+      const fullNameIdx = headers.indexOf("client full name");
+
+      if (shortNameIdx === -1 || scriptUrlIdx === -1) return { status: "error" };
 
       const target = data.client.toLowerCase();
       for (const row of rows.slice(1)) {
-        const shortName = (row[0] ?? "").trim();
-        const scriptUrl = (row[1] ?? "").trim();
-        const fullName = (row[2] ?? "").trim();
+        const shortName = (row[shortNameIdx] ?? "").trim();
+        const scriptUrl = (row[scriptUrlIdx] ?? "").trim();
+        const fullName = fullNameIdx !== -1 ? (row[fullNameIdx] ?? "").trim() : "";
         if (shortName.toLowerCase() === target && scriptUrl) {
           return {
             status: "ok",
