@@ -21,8 +21,8 @@ export const Route = createFileRoute("/tools/$client")({
     };
   },
   component: ClientToolPage,
-  notFoundComponent: FallbackMessage,
-  errorComponent: FallbackMessage,
+  notFoundComponent: () => <FallbackMessage />,
+  errorComponent: () => <FallbackMessage />,
 });
 
 function FallbackMessage() {
