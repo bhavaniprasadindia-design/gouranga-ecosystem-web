@@ -526,6 +526,14 @@ const VENTURES: Venture[] = [
     cta: "Visit bhavaniprasad.in",
   },
   {
+    name: "Business SmartFlow",
+    tagline: "No-Code Google Sheets Lookup & Data Workflow",
+    description:
+      "Turn any Google Sheet into an instant, searchable lookup portal and custom data-collection form with zero coding — designed for schools, shops, warehouses, and growing businesses.",
+    href: "https://bsmartflow.lovable.app",
+    cta: "Visit bsmartflow.lovable.app",
+  },
+  {
     name: "Future Ventures",
     tagline: "More Ventures Coming Soon",
     description:
@@ -1049,6 +1057,16 @@ function Footer() {
                 className="inline-flex items-center gap-1.5 text-white/75 hover:text-[color:var(--gold)]"
               >
                 BhavaniPrasad.in <ArrowUpRight className="size-3.5" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://bsmartflow.lovable.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-white/75 hover:text-[color:var(--gold)]"
+              >
+                Business SmartFlow <ArrowUpRight className="size-3.5" />
               </a>
             </li>
             <li className="text-white/55">Future Ventures</li>

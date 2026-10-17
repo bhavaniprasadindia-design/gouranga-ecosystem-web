@@ -8,6 +8,7 @@ import {
   createRootRouteWithContext,
   useRouter,
   HeadContent,
+  type ErrorComponentProps,
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
@@ -81,7 +82,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -132,9 +133,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Gouranga Technologies LLP" },
       { property: "og:title", content: "Gouranga Technologies LLP" },
       { name: "twitter:title", content: "Gouranga Technologies LLP" },
-      { name: "description", content: "Building businesses through technology, financial guidance, business advisory, and innovation. Parent company behind CredUnique and BhavaniPrasad.in." },
-      { property: "og:description", content: "Building businesses through technology, financial guidance, business advisory, and innovation. Parent company behind CredUnique and BhavaniPrasad.in." },
-      { name: "twitter:description", content: "Building businesses through technology, financial guidance, business advisory, and innovation. Parent company behind CredUnique and BhavaniPrasad.in." },
+      { name: "description", content: "Building businesses through technology, financial guidance, business advisory, and innovation. Parent company behind CredUnique, BhavaniPrasad.in, and Business SmartFlow." },
+      { property: "og:description", content: "Building businesses through technology, financial guidance, business advisory, and innovation. Parent company behind CredUnique, BhavaniPrasad.in, and Business SmartFlow." },
+      { name: "twitter:description", content: "Building businesses through technology, financial guidance, business advisory, and innovation. Parent company behind CredUnique, BhavaniPrasad.in, and Business SmartFlow." },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/eXIShOo7SPXZLLCrkIAPqhflWD22/social-images/social-1782731282113-Gouranga_Social_image.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/eXIShOo7SPXZLLCrkIAPqhflWD22/social-images/social-1782731282113-Gouranga_Social_image.webp" },
     ],
